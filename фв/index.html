@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арктическое Приключение</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0b1c3f 0%, #1a3a5f 100%);
+            color: #e0f7ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .game-container {
+            width: 95%;
+            max-width: 1400px;
+            min-height: 90vh;
+            background: rgba(13, 33, 62, 0.95);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 10, 30, 0.8);
+            border: 2px solid rgba(64, 156, 255, 0.4);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .game-header {
+            background: linear-gradient(to right, #0a2549, #0d3a6a);
+            padding: 25px 40px;
+            text-align: center;
+            border-bottom: 4px solid #2a9df4;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        /* Стили для ссылки на сайт */
+        .site-link {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            color: #7bd0ff;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            z-index: 10;
+            background: rgba(10, 30, 60, 0.9);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(42, 157, 244, 0.6);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 20, 40, 0.4);
+        }
+        
+        .site-link:hover {
+            background: rgba(42, 157, 244, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(42, 157, 244, 0.5);
+            border-color: #2a9df4;
+            color: #ffffff;
+        }
+        
+        .site-link i {
+            font-size: 1.2rem;
+        }
+        
+        /* Остальные существующие стили без изменений */
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .title-container {
+            flex: 1;
+            text-align: left;
+            margin-left: 50px;
+        }
+        
+        .game-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 15px rgba(42, 157, 244, 0.7);
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #7bd0ff, #ffffff, #7bd0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+        
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+        
+        .game-subtitle {
+            font-size: 1.5rem;
+            color: #a8d8ff;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 10px;
+        }
+        
+        .header-stat {
+            text-align: center;
+        }
+        
+        .header-stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2a9df4;
+        }
+        
+        .header-stat-label {
+            font-size: 0.9rem;
+            color: #a8d8ff;
+        }
+        
+        .header-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #2a9df4;
+            box-shadow: 0 0 30px rgba(42, 157, 244, 0.6);
+            margin-left: 40px;
+        }
+        
+        .header-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .game-main-content {
+            display: flex;
+            flex: 1;
+            padding: 30px;
+            gap: 30px;
+            overflow: hidden;
+        }
+        
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 400px;
+        }
+        
+        .right-panel {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-width: 600px;
+        }
+        
+        .panel-section {
+            background: rgba(10, 30, 60, 0.7);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(42, 157, 244, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 15, 40, 0.5);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #4db8ff;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(42, 157, 244, 0.5);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: rgba(15, 40, 75, 0.8);
+            border-radius: 15px;
+            border-left: 5px solid #2a9df4;
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(20, 50, 100, 0.9);
+            box-shadow: 0 10px 20px rgba(0, 20, 50, 0.4);
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: #b3e0ff;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        
+        .progress-container {
+            margin-top: 10px;
+            height: 12px;
+            background: rgba(20, 50, 90, 0.8);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #2a9df4, #4db8ff, #7bd0ff);
+            border-radius: 6px;
+            transition: width 1s ease-in-out;
+        }
+        
+        .tasks-container {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .tasks-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .tasks-container::-webkit-scrollbar-track {
+            background: rgba(15, 40, 75, 0.5);
+            border-radius: 4px;
+        }
+        
+        .tasks-container::-webkit-scrollbar-thumb {
+            background: #2a9df4;
+            border-radius: 4px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(15, 40, 75, 0.6);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .checkbox-item:hover {
+            background: rgba(20, 50, 90, 0.8);
+            transform: translateX(5px);
+        }
+        
+        .checkbox-item input {
+            margin-right: 15px;
+            width: 24px;
+            height: 24px;
+            accent-color: #2a9df4;
+            cursor: pointer;
+        }
+        
+        .checkbox-label {
+            font-size: 1.3rem;
+            color: #c2e7ff;
+            flex: 1;
+        }
+        
+        .checkbox-label.completed {
+            color: #2ecc71;
+            text-decoration: line-through;
+        }
+        
+        /* Стили для викторины */
+        .quiz-container {
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .quiz-question {
+            background: rgba(15, 40, 75, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(42, 157, 244, 0.5);
+        }
+        
+        .quiz-question h4 {
+            color: #4db8ff;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(20, 50, 100, 0.6);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(42, 157, 244, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .quiz-option input {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            accent-color: #2a9df4;
+        }
+        
+        .quiz-option label {
+            font-size: 1.2rem;
+            color: #c2e7ff;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .quiz-submit {
+            background: linear-gradient(to bottom, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+            border: 2px solid rgba(100, 255, 150, 0.6);
+        }
+        
+        .quiz-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .quiz-result {
+            background: rgba(15, 40, 75, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            border: 2px solid #2a9df4;
+            display: none;
+        }
+        
+        .quiz-result h3 {
+            color: #4db8ff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-result p {
+            font-size: 1.3rem;
+            color: #b3e0ff;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-score {
+            font-size: 2.5rem;
+            color: #2ecc71;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        /* СТИЛИ ДЛЯ ЛОКАЦИИ С ЖИВОТНЫМИ */
+        .location-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(15, 40, 75, 0.8);
+            border-radius: 20px;
+            border: 2px solid rgba(42, 157, 244, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 20, 40, 0.4);
+            position: relative;
+            min-height: 500px;
+        }
+        
+        .location-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13, 33, 62, 0.7);
+            border-radius: 20px;
+            z-index: 1;
+        }
+        
+        .location-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .location-scene {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid rgba(42, 157, 244, 0.5);
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .location-scene-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* КОНТЕЙНЕР ДЛЯ ЖИВОТНЫХ НА ЛОКАЦИИ */
+        .animals-on-location {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 5;
+        }
+        
+        .animal-on-map {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+        
+        .animal-on-map:hover {
+            transform: scale(1.2);
+            z-index: 20;
+        }
+        
+        .animal-icon {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        
+        .animal-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* ВСПЛЫВАЮЩАЯ ИНФОРМАЦИЯ О ЖИВОТНОМ */
+        .animal-tooltip {
+            position: absolute;
+            background: rgba(15, 40, 75, 0.95);
+            border: 2px solid #2a9df4;
+            border-radius: 12px;
+            padding: 15px;
+            min-width: 200px;
+            max-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            display: none;
+            pointer-events: none;
+        }
+        
+        .animal-tooltip.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animal-tooltip h4 {
+            color: #4db8ff;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+        
+        .animal-tooltip p {
+            color: #b3e0ff;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        
+        .animal-tooltip .rarity {
+            color: #ff9900;
+            font-weight: bold;
+        }
+        
+        .animal-tooltip .points {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .animal-tooltip-arrow {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid #2a9df4;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .location-name {
+            font-size: 2.2rem;
+            color: #7bd0ff;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(42, 157, 244, 0.5);
+        }
+        
+        .weather-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: #c2e7ff;
+        }
+        
+        .weather-info i {
+            margin-right: 15px;
+            font-size: 2rem;
+            color: #4db8ff;
+        }
+        
+        .temperature {
+            font-weight: bold;
+            color: #a8d8ff;
+            font-size: 2rem;
+        }
+        
+        .buttons-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .game-button {
+            padding: 18px 25px;
+            background: linear-gradient(to bottom, #1a5ca3, #0d3a6a);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 12px rgba(0, 20, 40, 0.5);
+            border: 2px solid rgba(64, 156, 255, 0.4);
+        }
+        
+        .game-button:hover {
+            background: linear-gradient(to bottom, #2a9df4, #1a5ca3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 20, 40, 0.7);
+            border-color: #2a9df4;
+        }
+        
+        .game-button:active {
+            transform: translateY(2px);
+        }
+        
+        .game-button i {
+            margin-right: 12px;
+            font-size: 1.4rem;
+        }
+        
+        .button-primary {
+            background: linear-gradient(to bottom, #2a9df4, #1a5ca3);
+            border: 2px solid rgba(100, 200, 255, 0.6);
+        }
+        
+        .button-success {
+            background: linear-gradient(to bottom, #2ecc71, #27ae60);
+            border: 2px solid rgba(100, 255, 150, 0.6);
+        }
+        
+        .button-warning {
+            background: linear-gradient(to bottom, #f39c12, #d35400);
+            border: 2px solid rgba(255, 200, 100, 0.6);
+        }
+        
+        .button-danger {
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            border: 2px solid rgba(255, 100, 100, 0.6);
+        }
+        
+        .navigation-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(15, 40, 75, 0.8);
+            border-radius: 15px;
+            border: 2px solid rgba(42, 157, 244, 0.4);
+        }
+        
+        .nav-button {
+            padding: 15px 30px;
+            background: linear-gradient(to bottom, #2a9df4, #1a5ca3);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 20, 40, 0.5);
+            border: 2px solid rgba(100, 200, 255, 0.6);
+        }
+        
+        .nav-button:hover:not(:disabled) {
+            background: linear-gradient(to bottom, #4db8ff, #2a9df4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 20, 40, 0.7);
+        }
+        
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .nav-button i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .location-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(15, 40, 75, 0.8);
+            border-radius: 12px;
+        }
+        
+        .location-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 10px;
+            border-radius: 8px;
+            min-width: 100px;
+        }
+        
+        .location-nav-item:hover:not(.disabled) {
+            background: rgba(42, 157, 244, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .location-nav-item.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .location-nav-item.active {
+            background: rgba(42, 157, 244, 0.4);
+            box-shadow: 0 0 15px rgba(42, 157, 244, 0.6);
+        }
+        
+        .location-nav-number {
+            width: 40px;
+            height: 40px;
+            background: #2a9df4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            border: 2px solid white;
+        }
+        
+        .location-nav-item.active .location-nav-number {
+            background: #2ecc71;
+            transform: scale(1.1);
+        }
+        
+        .location-nav-item.disabled .location-nav-number {
+            background: #e74c3c;
+        }
+        
+        .location-nav-name {
+            font-size: 0.9rem;
+            text-align: center;
+            color: #b3e0ff;
+        }
+        
+        .player-character {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            z-index: 15;
+            transition: left 0.5s ease-in-out;
+        }
+        
+        .player-character img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .location-path {
+            position: absolute;
+            bottom: 55px;
+            left: 10%;
+            right: 10%;
+            height: 5px;
+            background: linear-gradient(to right, 
+                rgba(255, 255, 255, 0.3) 0%,
+                rgba(255, 255, 255, 0.5) 20%,
+                rgba(255, 255, 255, 0.7) 40%,
+                rgba(255, 255, 255, 0.5) 60%,
+                rgba(255, 255, 255, 0.3) 80%,
+                rgba(255, 255, 255, 0.1) 100%);
+            z-index: 1;
+        }
+        
+        .location-marker {
+            position: absolute;
+            bottom: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(42, 157, 244, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 3px solid white;
+            box-shadow: 0 0 15px rgba(42, 157, 244, 0.8);
+            z-index: 5;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .location-marker:hover:not(.locked) {
+            transform: scale(1.1);
+            background: rgba(42, 157, 244, 1);
+        }
+        
+        .marker-1 { left: 10%; }
+        .marker-2 { left: 30%; }
+        .marker-3 { left: 50%; transform: translateX(-50%); }
+        .marker-4 { left: 70%; }
+        .marker-5 { left: 90%; transform: translateX(-100%); }
+        
+        .location-marker.active {
+            background: #2ecc71;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.8);
+            transform: scale(1.1);
+        }
+        
+        .location-marker.locked {
+            background: #e74c3c;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .location-marker.locked:hover {
+            transform: none;
+        }
+        
+        /* Стили для галереи животных в инвентаре */
+        .animals-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .animal-card {
+            background: rgba(15, 40, 75, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(42, 157, 244, 0.4);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .animal-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            border-color: #2a9df4;
+            box-shadow: 0 10px 20px rgba(0, 20, 40, 0.6);
+        }
+        
+        .animal-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .animal-name {
+            padding: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #b3e0ff;
+            border-top: 1px solid rgba(42, 157, 244, 0.3);
+        }
+        
+        .animal-stats {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 10px 10px;
+            font-size: 0.8rem;
+            color: #8cc5ff;
+        }
+        
+        .inventory-container {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .inventory-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(15, 40, 75, 0.6);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .inventory-item:hover {
+            background: rgba(20, 50, 90, 0.8);
+            transform: translateX(5px);
+        }
+        
+        .inventory-icon {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #2a9df4;
+        }
+        
+        .inventory-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .inventory-details {
+            flex: 1;
+        }
+        
+        .inventory-name {
+            font-size: 1.2rem;
+            color: #c2e7ff;
+            margin-bottom: 5px;
+        }
+        
+        .inventory-count {
+            font-size: 1rem;
+            color: #8cc5ff;
+        }
+        
+        .inventory-description {
+            font-size: 0.9rem;
+            color: #7bd0ff;
+            margin-top: 5px;
+        }
+        
+        .game-footer {
+            text-align: center;
+            padding: 25px;
+            color: #7bd0ff;
+            font-size: 1rem;
+            border-top: 2px solid rgba(42, 157, 244, 0.3);
+            background: rgba(10, 25, 50, 0.8);
+            flex-shrink: 0;
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #a8d8ff;
+        }
+        
+        /* Медиа-запросы */
+        @media (max-width: 1200px) {
+            .site-link {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 20px;
+                justify-content: center;
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .title-container {
+                margin-left: 0;
+            }
+            
+            .game-main-content {
+                flex-direction: column;
+            }
+            
+            .left-panel, .right-panel {
+                min-width: 100%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .title-container {
+                text-align: center;
+            }
+            
+            .header-image {
+                margin: 20px auto 0;
+            }
+            
+            .game-title {
+                font-size: 2.8rem;
+            }
+            
+            .buttons-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .location-navigation {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .location-nav-item {
+                min-width: 80px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .site-link {
+                font-size: 1.1rem;
+                padding: 10px 15px;
+            }
+            
+            .buttons-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .animals-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-title {
+                font-size: 2.2rem;
+            }
+            
+            .navigation-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .location-nav-item {
+                min-width: 60px;
+            }
+            
+            .location-nav-name {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <!-- Ссылка на сайт -->
+            <a href="https://ice-quest.ru">Арктическое приключение</a>
+            </a>
+            
+            <div class="header-content">
+                <div class="title-container">
+                    <h1 class="game-title">Арктическое Приключение</h1>
+                    <p class="game-subtitle">Исследуйте волшебный мир льда и снега!</p>
+                    
+                    <div class="header-stats">
+                        <div class="header-stat">
+                            <div class="header-stat-value" id="headerPoints">0</div>
+                            <div class="header-stat-label">Очки</div>
+                        </div>
+                        <div class="header-stat">
+                            <div class="header-stat-value" id="headerTasks">0/15</div>
+                            <div class="header-stat-label">Задания</div>
+                        </div>
+                        <div class="header-stat">
+                            <div class="header-stat-value" id="headerLocations">1/5</div>
+                            <div class="header-stat-label">Локации</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-image">
+                    <img src="logo.jpg" 
+                         alt="Полярное сияние в Арктике" 
+                         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-main-content">
+            <div class="left-panel">
+                <div class="panel-section">
+                    <h2 class="section-title"><i class="fas fa-chart-line"></i> Игровая статистика</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Игровое поле</div>
+                            <div class="stat-value">Активировано</div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-label">Очки</div>
+                            <div class="stat-value" id="pointsValue">0</div>
+                            <div class="progress-container">
+                                <div class="progress-bar" id="pointsProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-label">Задания</div>
+                            <div class="stat-value" id="tasksValue">0/15</div>
+                            <div class="progress-container">
+                                <div class="progress-bar" id="tasksProgress" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-label">Локации</div>
+                            <div class="stat-value" id="locationsValue">1/5</div>
+                            <div class="progress-container">
+                                <div class="progress-bar" id="locationsProgress" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h2 class="section-title"><i class="fas fa-tasks"></i> Задания текущей локации</h2>
+                    
+                    <div class="tasks-container" id="currentLocationTasks">
+                        <!-- Задания будут добавляться динамически -->
+                    </div>
+                </div>
+                
+                <!-- Секция викторины (скрыта до прохождения последней локации) -->
+                <div class="panel-section" id="quizSection" style="display: none;">
+                    <h2 class="section-title"><i class="fas fa-question-circle"></i> Арктический опрос</h2>
+                    
+                    <div class="quiz-container" id="quizContainer">
+                        <div class="quiz-question" id="question1">
+                            <h4>1. Какое животное живет в Антарктиде?</h4>
+                            <div class="quiz-options">
+                                <div class="quiz-option">
+                                    <input type="radio" name="q1" value="а" id="q1a">
+                                    <label for="q1a">а) Императорский пингвин</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q1" value="б" id="q1b">
+                                    <label for="q1b">б) Белый медведь</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q1" value="в" id="q1c">
+                                    <label for="q1c">в) Кошка</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-question" id="question2">
+                            <h4>2. Каких размеров бывают айсберги?</h4>
+                            <div class="quiz-options">
+                                <div class="quiz-option">
+                                    <input type="radio" name="q2" value="а" id="q2a">
+                                    <label for="q2a">а) Большие</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q2" value="б" id="q2b">
+                                    <label for="q2b">б) Маленькие</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q2" value="в" id="q2c">
+                                    <label for="q2c">в) Оба варианта верные</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-question" id="question3">
+                            <h4>3. Какое из перечисленных животных может достигать длины до 6 метров?</h4>
+                            <div class="quiz-options">
+                                <div class="quiz-option">
+                                    <input type="radio" name="q3" value="а" id="q3a">
+                                    <label for="q3a">а) Гренландский тюлень</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q3" value="б" id="q3b">
+                                    <label for="q3b">б) Касатка</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q3" value="в" id="q3c">
+                                    <label for="q3c">в) Полярная сова</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-question" id="question4">
+                            <h4>4. Какой тип льда имеет голубой цвет и отличается прозрачностью?</h4>
+                            <div class="quiz-options">
+                                <div class="quiz-option">
+                                    <input type="radio" name="q4" value="а" id="q4a">
+                                    <label for="q4a">а) Многолетние льды</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q4" value="б" id="q4b">
+                                    <label for="q4b">б) Грязные льды</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q4" value="в" id="q4c">
+                                    <label for="q4c">в) Молодые льды</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-question" id="question5">
+                            <h4>5. Какое из этих животных известно сложной социальной структурой и продуманными способами охоты?</h4>
+                            <div class="quiz-options">
+                                <div class="quiz-option">
+                                    <input type="radio" name="q5" value="а" id="q5a">
+                                    <label for="q5a">а) Касатка</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q5" value="б" id="q5b">
+                                    <label for="q5b">б) Гренландский тюлень</label>
+                                </div>
+                                <div class="quiz-option">
+                                    <input type="radio" name="q5" value="в" id="q5c">
+                                    <label for="q5c">в) Белый медведь</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="quiz-submit" id="submitQuiz">
+                            <i class="fas fa-check-circle"></i> Проверить ответы
+                        </button>
+                    </div>
+                    
+                    <div class="quiz-result" id="quizResult">
+                        <h3>Результаты викторины</h3>
+                        <p>Правильных ответов: <span id="correctAnswers">0</span> из 5</p>
+                        <div class="quiz-score" id="quizScore">0%</div>
+                        <p id="quizMessage">Сообщение о результате</p>
+                        <button class="game-button button-success" id="retryQuiz" style="margin-top: 15px;">
+                            <i class="fas fa-redo"></i> Пройти викторину снова
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="panel-section">
+                    <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> Текущая локация</h2>
+                    
+                    <!-- Контейнер локации с животными -->
+                    <div class="location-info">
+                        <div class="location-overlay"></div>
+                        <div class="location-content">
+                            <div class="location-scene" id="locationScene" style="background-image: url('lakaciavan.jpg')">
+                                <img src="lakaciavan.jpg" 
+                                     alt="Локация 1 - Начало"
+                                     class="location-scene-img"
+                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                                
+                                <!-- Контейнер для животных на локации -->
+                                <div class="animals-on-location" id="animalsOnLocation">
+                                    <!-- Животные будут добавляться динамически -->
+                                </div>
+                                
+                                <!-- Путь между локациями -->
+                                <div class="location-path"></div>
+                                
+                                <!-- Маркеры локаций (1-5) -->
+                                <div class="location-marker marker-1 active" data-location="1">1</div>
+                                <div class="location-marker marker-2 locked" data-location="2"><i class="fas fa-lock"></i></div>
+                                <div class="location-marker marker-3 locked" data-location="3"><i class="fas fa-lock"></i></div>
+                                <div class="location-marker marker-4 locked" data-location="4"><i class="fas fa-lock"></i></div>
+                                <div class="location-marker marker-5 locked" data-location="5"><i class="fas fa-lock"></i></div>
+                                
+                                <!-- Персонаж -->
+                                <div class="player-character" id="playerCharacter" style="left: 10%">
+                                    <img src="stoit.png" alt="Исследователь" id="playerImage">
+                                </div>
+                                
+                                <!-- Всплывающая подсказка для животного -->
+                                <div class="animal-tooltip" id="animalTooltip">
+                                    <h4 id="tooltipName">Название животного</h4>
+                                    <p id="tooltipDesc">Описание животного</p>
+                                    <p>Редкость: <span class="rarity" id="tooltipRarity">Обычный</span></p>
+                                    <p>Очки: <span class="points" id="tooltipPoints">50</span></p>
+                                    <div class="animal-tooltip-arrow"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="location-name" id="currentLocationName">Начало</div>
+                            <div class="weather-info">
+                                <i class="fas fa-snowflake"></i>
+                                <span>Сильный снегопад | </span>
+                                <span class="temperature" id="currentTemperature">-15°C</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Навигация по локациям -->
+                    <div class="location-navigation">
+                        <div class="location-nav-item active" data-location="1">
+                            <div class="location-nav-number">1</div>
+                            <div class="location-nav-name">Начало</div>
+                        </div>
+                        <div class="location-nav-item disabled" data-location="2">
+                            <div class="location-nav-number"><i class="fas fa-lock"></i></div>
+                            <div class="location-nav-name">Айсберги</div>
+                        </div>
+                        <div class="location-nav-item disabled" data-location="3">
+                            <div class="location-nav-number"><i class="fas fa-lock"></i></div>
+                            <div class="location-nav-name">Арктический вид</div>
+                        </div>
+                        <div class="location-nav-item disabled" data-location="4">
+                            <div class="location-nav-number"><i class="fas fa-lock"></i></div>
+                            <div class="location-nav-name">Снежные горы</div>
+                        </div>
+                        <div class="location-nav-item disabled" data-location="5">
+                            <div class="location-nav-number"><i class="fas fa-lock"></i></div>
+                            <div class="location-nav-name">Полярная пустыня</div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-controls">
+                        <button class="nav-button" id="moveLeftBtn" disabled>
+                            <i class="fas fa-arrow-left"></i> Вернуться назад
+                        </button>
+                        
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.1rem; color: #a8d8ff;">Позиция: <span id="playerPosition">Локация 1</span></div>
+                            <div style="font-size: 0.9rem; color: #8cc5ff; margin-top: 5px;">Локация <span id="currentLocationNumber">1</span> из 5</div>
+                        </div>
+                        
+                        <button class="nav-button" id="moveRightBtn" disabled>
+                            <i class="fas fa-arrow-right"></i> Идти дальше
+                        </button>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fas fa-gamepad"></i> Действия</h3>
+                    
+                    <div class="buttons-container">
+                        <button class="game-button button-primary" id="exploreBtn">
+                            <i class="fas fa-binoculars"></i> Исследовать
+                        </button>
+                        
+                        <button class="game-button button-success" id="collectBtn">
+                            <i class="fas fa-snowflake"></i> Собрать ресурсы
+                        </button>
+                        
+                        <button class="game-button" id="inventoryBtn">
+                            <i class="fas fa-backpack"></i> Инвентарь
+                        </button>
+                        
+                        <button class="game-button button-danger" id="restBtn">
+                            <i class="fas fa-campground"></i> Отдохнуть
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-footer">
+            <div>Арктическое Приключение © 2023 | Исследуйте все 5 уникальных локаций!</div>
+            <div class="footer-info">
+                <span>Версия 3.0</span>
+                <span>Время игры: <span id="gameTime">00:15:23</span></span>
+                <span>Сохранение: Авто</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно инвентаря -->
+    <div id="inventoryModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: #0d213e; border-radius: 20px; padding: 30px; width: 90%; max-width: 800px; max-height: 80vh; overflow-y: auto; border: 3px solid #2a9df4; box-shadow: 0 0 50px rgba(42, 157, 244, 0.5);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="font-size: 2rem; color: #4db8ff;"><i class="fas fa-backpack"></i> ИНВЕНТАРЬ</h2>
+                <button id="closeInventory" style="background: #e74c3c; color: white; border: none; border-radius: 8px; padding: 10px 20px; font-size: 1.2rem; cursor: pointer;">✕ Закрыть</button>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 1.5rem; color: #7bd0ff; margin-bottom: 15px; border-bottom: 2px solid rgba(42, 157, 244, 0.5); padding-bottom: 10px;"><i class="fas fa-snowflake"></i> Ресурсы</h3>
+                <div id="inventoryResources" class="inventory-container">
+                    <!-- Ресурсы будут добавляться динамически -->
+                </div>
+            </div>
+            
+            <div>
+                <h3 style="font-size: 1.5rem; color: #7bd0ff; margin-bottom: 15px; border-bottom: 2px solid rgba(42, 157, 244, 0.5); padding-bottom: 10px;"><i class="fas fa-paw"></i> Встреченные животные</h3>
+                <div class="animals-gallery" id="animalsGallery">
+                    <!-- Карточки животных будут добавляться динамически -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("Игра 'Арктическое Приключение' загружена!");
+            
+            // Проверяем загрузку картинок
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.onerror = function() {
+                    console.log(`Ошибка загрузки картинки: ${this.src}`);
+                    this.src = 'https://via.placeholder.com/300x200/1a3a5f/ffffff?text=Изображение+не+найдено';
+                };
+            });
+            
+            // Получаем все элементы
+            const buttons = document.querySelectorAll('.game-button');
+            const moveLeftBtn = document.getElementById('moveLeftBtn');
+            const moveRightBtn = document.getElementById('moveRightBtn');
+            const playerCharacter = document.getElementById('playerCharacter');
+            const playerImage = document.getElementById('playerImage');
+            const playerPosition = document.getElementById('playerPosition');
+            const currentLocationNumber = document.getElementById('currentLocationNumber');
+            const locationScene = document.getElementById('locationScene');
+            const animalsOnLocation = document.getElementById('animalsOnLocation');
+            const animalTooltip = document.getElementById('animalTooltip');
+            const tooltipName = document.getElementById('tooltipName');
+            const tooltipDesc = document.getElementById('tooltipDesc');
+            const tooltipRarity = document.getElementById('tooltipRarity');
+            const tooltipPoints = document.getElementById('tooltipPoints');
+            
+            // Элементы текущей локации
+            const currentLocationImage = document.querySelector('.location-scene-img');
+            const currentLocationName = document.getElementById('currentLocationName');
+            const currentTemperature = document.getElementById('currentTemperature');
+            const currentLocationTasks = document.getElementById('currentLocationTasks');
+            
+            // Элементы статистики
+            const pointsValue = document.getElementById('pointsValue');
+            const pointsProgress = document.getElementById('pointsProgress');
+            const tasksValue = document.getElementById('tasksValue');
+            const tasksProgress = document.getElementById('tasksProgress');
+            const locationsValue = document.getElementById('locationsValue');
+            const locationsProgress = document.getElementById('locationsProgress');
+            
+            // Элементы шапки
+            const headerPoints = document.getElementById('headerPoints');
+            const headerTasks = document.getElementById('headerTasks');
+            const headerLocations = document.getElementById('headerLocations');
+            
+            // Модальное окно инвентаря
+            const inventoryModal = document.getElementById('inventoryModal');
+            const closeInventoryBtn = document.getElementById('closeInventory');
+            const inventoryResources = document.getElementById('inventoryResources');
+            const animalsGallery = document.getElementById('animalsGallery');
+            
+            // Элементы викторины
+            const quizSection = document.getElementById('quizSection');
+            const quizContainer = document.getElementById('quizContainer');
+            const submitQuiz = document.getElementById('submitQuiz');
+            const quizResult = document.getElementById('quizResult');
+            const correctAnswersSpan = document.getElementById('correctAnswers');
+            const quizScore = document.getElementById('quizScore');
+            const quizMessage = document.getElementById('quizMessage');
+            const retryQuiz = document.getElementById('retryQuiz');
+            
+            // Правильные ответы для викторины
+            const correctAnswers = {
+                q1: 'б', // Белый медведь не живет в Антарктиде
+                q2: 'в', // Оба варианта верные
+                q3: 'б', // Касатка
+                q4: 'а', // Многолетние льды
+                q5: 'а'  // Касатка
+            };
+            
+            // БАЗА ДАННЫХ ЖИВОТНЫХ АРКТИКИ
+            const arcticAnimals = [
+                {
+                    id: 1,
+                    name: "Касатка",
+                    image: "kasatka.jpg",
+                    description: "Мощный морской хищник, также известный как кит-убийца",
+                    location: "Айсберги",
+                    found: false,
+                    points: 100,
+                    rarity: "Редкий",
+                    position: { top: "20%", left: "70%" } // Позиция на локации
+                },
+                {
+                    id: 2,
+                    name: "Белый медведь",
+                    image: "medved.jpg",
+                    description: "Король Арктики, самый крупный наземный хищник",
+                    location: "Арктический вид",
+                    found: false,
+                    points: 150,
+                    rarity: "Очень редкий",
+                    position: { top: "60%", left: "30%" }
+                },
+                {
+                    id: 3,
+                    name: "Морж",
+                    image: "mors.jpg",
+                    description: "Крупное ластоногое с длинными бивнями",
+                    location: "Айсберги",
+                    found: false,
+                    points: 80,
+                    rarity: "Редкий",
+                    position: { top: "40%", left: "40%" }
+                },
+                {
+                    id: 4,
+                    name: "Полярная сова",
+                    image: "sova.jpg",
+                    description: "Белая сова, активная как днем, так и ночью",
+                    location: "Снежные горы",
+                    found: false,
+                    points: 70,
+                    rarity: "Необычный",
+                    position: { top: "15%", left: "50%" }
+                },
+                {
+                    id: 5,
+                    name: "Тюлень",
+                    image: "tylen.jpg",
+                    description: "Грациозное морское млекопитающее",
+                    location: "Полярная пустыня",
+                    found: false,
+                    points: 60,
+                    rarity: "Обычный",
+                    position: { top: "50%", left: "80%" }
+                },
+                {
+                    id: 6,
+                    name: "Песец (лиса)",
+                    image: "lias.jpg",
+                    description: "Маленькая арктическая лиса с белым мехом",
+                    location: "Арктический вид",
+                    found: false,
+                    points: 50,
+                    rarity: "Обычный",
+                    position: { top: "75%", left: "60%" }
+                },
+                {
+                    id: 7,
+                    name: "Кит",
+                    image: "kit.jpg",
+                    description: "Гигант морских глубин, самое большое животное на Земле",
+                    location: "Айсберги",
+                    found: false,
+                    points: 200,
+                    rarity: "Легендарный",
+                    position: { top: "25%", left: "20%" }
+                }
+            ];
+            
+            // КАРТА ЛОКАЦИЙ
+            const locations = [
+                {
+                    id: 1,
+                    name: "Начало",
+                    image: "lakaciavan.jpg",
+                    backgroundImage: "lakaciavan.jpg",
+                    temperature: -15,
+                    description: "Начало нашего пути",
+                    visited: true,
+                    visits: 5,
+                    tasks: [
+                        { id: "loc1_task1", name: "Посмотреть инвентарь", completed: true, required: true },
+                        { id: "loc1_task2", name: "Посмотреть на животных в инвентаре", completed: false, required: true, animalRelated: true },
+                        { id: "loc1_task3", name: "Изучить следы животных", completed: false, required: false }
+                    ],
+                    unlocked: true,
+                    position: "10%",
+                    playerPosition: "10%",
+                    completedTasks: 1,
+                    totalTasks: 2,
+                    animals: [] // В начальной локации животных нет
+                },
+                {
+                    id: 2,
+                    name: "Айсберги",
+                    image: "lakaciadva.webp",
+                    backgroundImage: "lakaciadva.webp",
+                    temperature: -20,
+                    description: "Разрушенные айсберги, которые разрушил ледокол",
+                    visited: false,
+                    visits: 0,
+                    tasks: [
+                        { id: "loc2_task1", name: "Найти косатку", completed: false, required: true, animalId: 1 },
+                        { id: "loc2_task2", name: "Проверить температуру воды", completed: false, required: true },
+                        { id: "loc2_task3", name: "Собрать лёд", completed: false, required: false },
+                        { id: "loc2_task4", name: "Увидеть кита", completed: false, required: false, animalId: 7 }
+                    ],
+                    unlocked: false,
+                    position: "30%",
+                    playerPosition: "30%",
+                    completedTasks: 0,
+                    totalTasks: 2,
+                    animals: [1, 3, 7] // касатка, морж, кит
+                },
+                {
+                    id: 3,
+                    name: "Арктический вид",
+                    image: "lakaciatri.webp",
+                    backgroundImage: "lakaciatri.webp",
+                    temperature: -5,
+                    description: "Красивые места Арктики",
+                    visited: false,
+                    visits: 0,
+                    tasks: [
+                        { id: "loc3_task1", name: "Покормить медведя", completed: false, required: true, animalId: 2 },
+                        { id: "loc3_task2", name: "Найти лису", completed: false, required: true, animalId: 6 },
+                        { id: "loc3_task3", name: "Сделать фото животных", completed: false, required: false, animalRelated: true }
+                    ],
+                    unlocked: false,
+                    position: "50%",
+                    playerPosition: "50%",
+                    completedTasks: 0,
+                    totalTasks: 2,
+                    animals: [2, 6] // медведь, лиса
+                },
+                {
+                    id: 4,
+                    name: "Снежные горы",
+                    image: "lakaciachetiri.jpg",
+                    backgroundImage: "lakaciachetiri.jpg",
+                    temperature: -25,
+                    description: "Самая высокая точка Арктики",
+                    visited: false,
+                    visits: 0,
+                    tasks: [
+                        { id: "loc4_task1", name: "Проверить температуру", completed: false, required: true },
+                        { id: "loc4_task2", name: "Найти полярную сову", completed: false, required: true, animalId: 4 },
+                        { id: "loc4_task3", name: "Собрать лёд", completed: false, required: false }
+                    ],
+                    unlocked: false,
+                    position: "70%",
+                    playerPosition: "70%",
+                    completedTasks: 0,
+                    totalTasks: 2,
+                    animals: [4] // сова
+                },
+                {
+                    id: 5,
+                    name: "Полярная пустыня",
+                    image: "lakaciapat.webp",
+                    backgroundImage: "lakaciapat.webp",
+                    temperature: -10,
+                    description: "Безкрайние пустоши Арктики",
+                    visited: false,
+                    visits: 0,
+                    tasks: [
+                        { id: "loc5_task1", name: "Узнать длину пустыни", completed: false, required: true },
+                        { id: "loc5_task2", name: "Найти тюленя", completed: false, required: true, animalId: 5 },
+                        { id: "loc5_task3", name: "Собрать коллекцию всех животных", completed: false, required: false, animalRelated: true }
+                    ],
+                    unlocked: false,
+                    position: "90%",
+                    playerPosition: "90%",
+                    completedTasks: 0,
+                    totalTasks: 2,
+                    animals: [5] // тюлень
+                }
+            ];
+            
+            // Игровые переменные
+            let gamePoints = 0;
+            let completedTasks = 1;
+            let totalTasks = 15;
+            let visitedLocations = 1;
+            let totalLocations = 5;
+            let currentLocationId = 1;
+            let playerMoving = false;
+            let allLocationsCompleted = false;
+            
+            // Инвентарь игрока
+            const playerInventory = {
+                resources: {
+                    ice: { name: "Лёд", count: 5, description: "Образцы арктического льда" },
+                    tools: { name: "Инструменты", count: 3, description: "Инструменты для исследований" },
+                    food: { name: "Еда", count: 10, description: "Запас провизии" },
+                    photos: { name: "Фотографии", count: 0, description: "Фото животных Арктики" }
+                },
+                foundAnimals: [] // Массив ID найденных животных
+            };
+            
+            // Инициализация игры
+            function initGame() {
+                updateStats();
+                updateLocationMarkers();
+                updateLocationTasks();
+                updateNavigationButtons();
+                updatePlayerPosition();
+                updateLocationNavigation();
+                updateInventoryDisplay();
+                updateAnimalsOnLocation();
+                
+                // Добавляем обработчики для подсказок животных
+                setupAnimalTooltips();
+                
+                // Добавляем обработчики для опроса
+                setupQuiz();
+            }
+            
+            // Настройка опроса
+            function setupQuiz() {
+                submitQuiz.addEventListener('click', function() {
+                    checkQuizAnswers();
+                });
+                
+                retryQuiz.addEventListener('click', function() {
+                    resetQuiz();
+                });
+            }
+            
+            // Проверка ответов опроса
+            function checkQuizAnswers() {
+                let correctCount = 0;
+                
+                // Проверяем каждый вопрос
+                for (let i = 1; i <= 5; i++) {
+                    const questionName = `q${i}`;
+                    const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                    
+                    if (selectedOption) {
+                        if (selectedOption.value === correctAnswers[questionName]) {
+                            correctCount++;
+                            // Подсвечиваем правильный ответ зеленым
+                            selectedOption.parentElement.style.background = 'rgba(46, 204, 113, 0.3)';
+                        } else {
+                            // Подсвечиваем неправильный ответ красным
+                            selectedOption.parentElement.style.background = 'rgba(231, 76, 60, 0.3)';
+                            // Находим и подсвечиваем правильный ответ
+                            const correctOption = document.querySelector(`input[name="${questionName}"][value="${correctAnswers[questionName]}"]`);
+                            if (correctOption) {
+                                correctOption.parentElement.style.background = 'rgba(46, 204, 113, 0.3)';
+                            }
+                        }
+                    }
+                }
+                
+                // Показываем результаты
+                correctAnswersSpan.textContent = correctCount;
+                const scorePercentage = Math.round((correctCount / 5) * 100);
+                quizScore.textContent = `${scorePercentage}%`;
+                
+                // Определяем сообщение в зависимости от результата
+                let message = '';
+                if (correctCount === 5) {
+                    message = 'Отлично! Вы настоящий эксперт по Арктике!';
+                    addPoints(500); // Бонус за идеальный результат
+                } else if (correctCount >= 3) {
+                    message = 'Хорошо! Вы хорошо разбираетесь в Арктике!';
+                    addPoints(300); // Бонус за хороший результат
+                } else if (correctCount >= 1) {
+                    message = 'Неплохо, но есть куда стремиться!';
+                    addPoints(100); // Бонус за участие
+                } else {
+                    message = 'Попробуйте еще раз! Арктика ждет вас!';
+                }
+                
+                quizMessage.textContent = message;
+                
+                // Показываем результаты
+                quizContainer.style.display = 'none';
+                quizResult.style.display = 'block';
+            }
+            
+            // Сброс викторины
+            function resetQuiz() {
+                // Сбрасываем все радиокнопки
+                const allRadioButtons = document.querySelectorAll('input[type="radio"]');
+                allRadioButtons.forEach(radio => {
+                    radio.checked = false;
+                    radio.parentElement.style.background = 'rgba(20, 50, 100, 0.6)';
+                });
+                
+                // Показываем вопросы, скрываем результаты
+                quizContainer.style.display = 'block';
+                quizResult.style.display = 'none';
+            }
+            
+            // Показать викторину (вызывается после прохождения последней локации)
+            function showQuiz() {
+                quizSection.style.display = 'block';
+                quizContainer.style.display = 'block';
+                quizResult.style.display = 'none';
+                
+                // Прокручиваем к викторине
+                quizSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Показываем сообщение о новой возможности
+                alert('Поздравляем! Вы завершили все локации!\nТеперь вы можете пройти арктическую опрос и заработать дополнительные очки!');
+            }
+            
+            // Функция обновления статистики
+            function updateStats() {
+                pointsValue.textContent = gamePoints;
+                const pointsPercent = Math.min((gamePoints / 2000) * 100, 100);
+                pointsProgress.style.width = `${pointsPercent}%`;
+                headerPoints.textContent = gamePoints;
+                
+                tasksValue.textContent = `${completedTasks}/${totalTasks}`;
+                const tasksPercent = (completedTasks / totalTasks) * 100;
+                tasksProgress.style.width = `${tasksPercent}%`;
+                headerTasks.textContent = `${completedTasks}/${totalTasks}`;
+                
+                locationsValue.textContent = `${visitedLocations}/${totalLocations}`;
+                const locationsPercent = (visitedLocations / totalLocations) * 100;
+                locationsProgress.style.width = `${locationsPercent}%`;
+                headerLocations.textContent = `${visitedLocations}/${totalLocations}`;
+            }
+            
+            // Функция добавления очков
+            function addPoints(amount) {
+                gamePoints += amount;
+                updateStats();
+                
+                headerPoints.style.transform = 'scale(1.5)';
+                headerPoints.style.color = '#2ecc71';
+                setTimeout(() => {
+                    headerPoints.style.transform = '';
+                    headerPoints.style.color = '';
+                }, 500);
+            }
+            
+            // Функция обновления животных на локации
+            function updateAnimalsOnLocation() {
+                animalsOnLocation.innerHTML = '';
+                const currentLocation = locations.find(loc => loc.id === currentLocationId);
+                
+                if (currentLocation.animals && currentLocation.animals.length > 0) {
+                    currentLocation.animals.forEach(animalId => {
+                        const animal = arcticAnimals.find(a => a.id === animalId);
+                        if (animal && !animal.found) {
+                            createAnimalOnMap(animal);
+                        }
+                    });
+                }
+            }
+            
+            // Функция создания животного на карте локации
+            function createAnimalOnMap(animal) {
+                const animalElement = document.createElement('div');
+                animalElement.className = 'animal-on-map';
+                animalElement.dataset.animalId = animal.id;
+                animalElement.style.top = animal.position.top;
+                animalElement.style.left = animal.position.left;
+                
+                animalElement.innerHTML = `
+                    <div class="animal-icon">
+                        <img src="${animal.image}" alt="${animal.name}" 
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/70/1a3a5f/ffffff?text=${animal.name}'">
+                    </div>
+                `;
+                
+                animalsOnLocation.appendChild(animalElement);
+            }
+            
+            // Настройка всплывающих подсказок для животных
+            function setupAnimalTooltips() {
+                let tooltipTimeout;
+                
+                // Обработчики для животных на карте
+                document.addEventListener('mouseover', function(e) {
+                    const animalElement = e.target.closest('.animal-on-map');
+                    if (animalElement) {
+                        const animalId = parseInt(animalElement.dataset.animalId);
+                        const animal = arcticAnimals.find(a => a.id === animalId);
+                        
+                        if (animal && !animal.found) {
+                            // Показываем подсказку
+                            showAnimalTooltip(e.clientX, e.clientY, animal);
+                        }
+                    }
+                });
+                
+                document.addEventListener('mouseout', function(e) {
+                    const animalElement = e.target.closest('.animal-on-map');
+                    if (animalElement) {
+                        hideAnimalTooltip();
+                    }
+                });
+                
+                document.addEventListener('mousemove', function(e) {
+                    const animalElement = e.target.closest('.animal-on-map');
+                    if (animalElement) {
+                        const animalId = parseInt(animalElement.dataset.animalId);
+                        const animal = arcticAnimals.find(a => a.id === animalId);
+                        
+                        if (animal && !animal.found) {
+                            // Обновляем позицию подсказки
+                            updateTooltipPosition(e.clientX, e.clientY);
+                        }
+                    }
+                });
+                
+                // Клик по животному для его "нахождения"
+                document.addEventListener('click', function(e) {
+                    const animalElement = e.target.closest('.animal-on-map');
+                    if (animalElement) {
+                        const animalId = parseInt(animalElement.dataset.animalId);
+                        const animal = arcticAnimals.find(a => a.id === animalId);
+                        
+                        if (animal && !animal.found) {
+                            addAnimalToInventory(animalId);
+                            animalElement.remove();
+                        }
+                    }
+                });
+            }
+            
+            // Показать подсказку с информацией о животном
+            function showAnimalTooltip(x, y, animal) {
+                tooltipName.textContent = animal.name;
+                tooltipDesc.textContent = animal.description;
+                tooltipRarity.textContent = animal.rarity;
+                tooltipPoints.textContent = animal.points;
+                
+                animalTooltip.classList.add('show');
+                updateTooltipPosition(x, y);
+            }
+            
+            // Спрятать подсказку
+            function hideAnimalTooltip() {
+                animalTooltip.classList.remove('show');
+            }
+            
+            // Обновить позицию подсказки
+            function updateTooltipPosition(x, y) {
+                const tooltipWidth = animalTooltip.offsetWidth;
+                const tooltipHeight = animalTooltip.offsetHeight;
+                const sceneRect = locationScene.getBoundingClientRect();
+                
+                // Позиционируем подсказку рядом с курсором
+                let left = x - sceneRect.left + 15;
+                let top = y - sceneRect.top + 15;
+                
+                // Проверяем, чтобы подсказка не выходила за границы сцены
+                if (left + tooltipWidth > sceneRect.width) {
+                    left = x - sceneRect.left - tooltipWidth - 15;
+                }
+                
+                if (top + tooltipHeight > sceneRect.height) {
+                    top = y - sceneRect.top - tooltipHeight - 15;
+                }
+                
+                animalTooltip.style.left = left + 'px';
+                animalTooltip.style.top = top + 'px';
+            }
+            
+            // Функция обновления маркеров локаций
+            function updateLocationMarkers() {
+                const markers = document.querySelectorAll('.location-marker');
+                markers.forEach(marker => {
+                    const locationId = parseInt(marker.getAttribute('data-location'));
+                    const location = locations.find(loc => loc.id === locationId);
+                    
+                    if (location) {
+                        marker.classList.remove('active', 'locked');
+                        
+                        if (locationId === currentLocationId) {
+                            marker.classList.add('active');
+                            marker.innerHTML = locationId;
+                        } else if (!location.unlocked) {
+                            marker.classList.add('locked');
+                            marker.innerHTML = '<i class="fas fa-lock"></i>';
+                        } else {
+                            marker.innerHTML = locationId;
+                        }
+                    }
+                });
+            }
+            
+            // Функция обновления навигации по локациям
+            function updateLocationNavigation() {
+                const navItems = document.querySelectorAll('.location-nav-item');
+                navItems.forEach(item => {
+                    const locationId = parseInt(item.getAttribute('data-location'));
+                    const location = locations.find(loc => loc.id === locationId);
+                    
+                    item.classList.remove('active', 'disabled');
+                    
+                    if (locationId === currentLocationId) {
+                        item.classList.add('active');
+                    } else if (!location.unlocked) {
+                        item.classList.add('disabled');
+                        item.querySelector('.location-nav-number').innerHTML = '<i class="fas fa-lock"></i>';
+                    } else {
+                        item.querySelector('.location-nav-number').textContent = locationId;
+                    }
+                });
+            }
+            
+            // Функция обновления заданий текущей локации
+            function updateLocationTasks() {
+                const currentLocation = locations.find(loc => loc.id === currentLocationId);
+                currentLocationTasks.innerHTML = '';
+                
+                if (currentLocation && currentLocation.tasks.length > 0) {
+                    currentLocation.tasks.forEach(task => {
+                        const taskElement = document.createElement('div');
+                        taskElement.className = 'checkbox-item';
+                        
+                        let animalName = '';
+                        if (task.animalId) {
+                            const animal = arcticAnimals.find(a => a.id === task.animalId);
+                            if (animal) {
+                                animalName = ` (${animal.name})`;
+                            }
+                        }
+                        
+                        taskElement.innerHTML = `
+                            <input type="checkbox" id="${task.id}" ${task.completed ? 'checked' : ''}>
+                            <label for="${task.id}" class="checkbox-label ${task.completed ? 'completed' : ''}">
+                                ${task.name}${animalName}
+                                ${task.required ? '<span style="color: #ff9900; font-size: 0.9rem; margin-left: 5px;">(обязательно)</span>' : ''}
+                            </label>
+                        `;
+                        
+                        const checkbox = taskElement.querySelector('input');
+                        checkbox.addEventListener('change', function() {
+                            task.completed = this.checked;
+                            const label = this.nextElementSibling;
+                            
+                            if (this.checked) {
+                                label.classList.add('completed');
+                                addPoints(100);
+                                completedTasks++;
+                                
+                                currentLocation.completedTasks++;
+                                
+                                if (task.animalId && !playerInventory.foundAnimals.includes(task.animalId)) {
+                                    addAnimalToInventory(task.animalId);
+                                }
+                                
+                                checkLocationCompletion(currentLocation);
+                            } else {
+                                label.classList.remove('completed');
+                                completedTasks--;
+                                currentLocation.completedTasks--;
+                                gamePoints = Math.max(0, gamePoints - 100);
+                            }
+                            
+                            updateStats();
+                        });
+                        
+                        currentLocationTasks.appendChild(taskElement);
+                    });
+                }
+            }
+            
+            // Функция добавления животного в инвентарь
+            function addAnimalToInventory(animalId) {
+                const animal = arcticAnimals.find(a => a.id === animalId);
+                if (animal && !playerInventory.foundAnimals.includes(animalId)) {
+                    playerInventory.foundAnimals.push(animalId);
+                    animal.found = true;
+                    
+                    playerInventory.resources.photos.count++;
+                    addPoints(animal.points);
+                    
+                    showAnimalFoundMessage(animal);
+                    updateInventoryDisplay();
+                    
+                    // Убираем животное с локации
+                    const animalElement = document.querySelector(`.animal-on-map[data-animal-id="${animalId}"]`);
+                    if (animalElement) {
+                        animalElement.remove();
+                    }
+                }
+            }
+            
+            // Функция показа сообщения о найденном животном
+            function showAnimalFoundMessage(animal) {
+                const message = document.createElement('div');
+                message.style.cssText = `
+                    position: fixed;
+                    top: 20%;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: rgba(15, 40, 75, 0.95);
+                    border: 3px solid #2a9df4;
+                    border-radius: 15px;
+                    padding: 25px;
+                    z-index: 2000;
+                    box-shadow: 0 0 30px rgba(42, 157, 244, 0.7);
+                    text-align: center;
+                    max-width: 500px;
+                    width: 90%;
+                `;
+                
+                message.innerHTML = `
+                    <h3 style="color: #4db8ff; font-size: 1.8rem; margin-bottom: 15px;"><i class="fas fa-paw"></i> НОВОЕ ЖИВОТНОЕ!</h3>
+                    <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                        <div style="width: 100px; height: 100px; border-radius: 10px; overflow: hidden; border: 3px solid #2a9df4; margin-right: 20px;">
+                            <img src="${animal.image}" alt="${animal.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null; this.src='https://via.placeholder.com/100/1a3a5f/ffffff?text=Животное'">
+                        </div>
+                        <div style="text-align: left;">
+                            <h4 style="color: #7bd0ff; font-size: 1.5rem; margin-bottom: 5px;">${animal.name}</h4>
+                            <p style="color: #b3e0ff; margin-bottom: 5px;">${animal.description}</p>
+                            <p style="color: #8cc5ff;">Редкость: <span style="color: #ff9900;">${animal.rarity}</span></p>
+                            <p style="color: #8cc5ff;">+${animal.points} очков</p>
+                        </div>
+                    </div>
+                    <button id="closeAnimalMessage" style="background: #2a9df4; color: white; border: none; border-radius: 8px; padding: 10px 25px; font-size: 1.2rem; cursor: pointer; margin-top: 10px;">Понятно</button>
+                `;
+                
+                document.body.appendChild(message);
+                
+                document.getElementById('closeAnimalMessage').addEventListener('click', function() {
+                    document.body.removeChild(message);
+                });
+                
+                setTimeout(() => {
+                    if (document.body.contains(message)) {
+                        document.body.removeChild(message);
+                    }
+                }, 5000);
+            }
+            
+            // Функция проверки завершения локации
+            function checkLocationCompletion(location) {
+                const requiredTasks = location.tasks.filter(task => task.required);
+                const completedRequiredTasks = requiredTasks.filter(task => task.completed);
+                
+                if (completedRequiredTasks.length === requiredTasks.length) {
+                    // Проверяем, все ли локации завершены
+                    const allLocationsDone = locations.every(loc => {
+                        const locRequiredTasks = loc.tasks.filter(task => task.required);
+                        const locCompletedTasks = locRequiredTasks.filter(task => task.completed);
+                        return locCompletedTasks.length === locRequiredTasks.length;
+                    });
+                    
+                    if (allLocationsDone && !allLocationsCompleted) {
+                        allLocationsCompleted = true;
+                        // Показываем викторину после завершения всех локаций
+                        setTimeout(() => {
+                            showQuiz();
+                        }, 1000);
+                    }
+                    
+                    if (location.id < locations.length) {
+                        const nextLocation = locations[location.id];
+                        if (!nextLocation.unlocked) {
+                            nextLocation.unlocked = true;
+                            updateLocationMarkers();
+                            updateNavigationButtons();
+                            updateLocationNavigation();
+                            alert(`Поздравляем! Вы выполнили все задания в локации "${location.name}"!\nЛокация "${nextLocation.name}" теперь доступна!`);
+                        }
+                    }
+                }
+            }
+            
+            // Функция обновления кнопок навигации
+            function updateNavigationButtons() {
+                const currentLocation = locations.find(loc => loc.id === currentLocationId);
+                
+                if (currentLocationId > 1) {
+                    const leftLocation = locations.find(loc => loc.id === currentLocationId - 1);
+                    if (leftLocation && (leftLocation.unlocked || leftLocation.visited)) {
+                        moveLeftBtn.disabled = false;
+                        moveLeftBtn.innerHTML = `<i class="fas fa-arrow-left"></i> Вернуться в ${leftLocation.name}`;
+                    } else {
+                        moveLeftBtn.disabled = true;
+                        moveLeftBtn.innerHTML = `<i class="fas fa-arrow-left"></i> Идти налево`;
+                    }
+                } else {
+                    moveLeftBtn.disabled = true;
+                    moveLeftBtn.innerHTML = `<i class="fas fa-arrow-left"></i> Идти налево`;
+                }
+                
+                if (currentLocationId < locations.length) {
+                    const rightLocation = locations.find(loc => loc.id === currentLocationId + 1);
+                    if (rightLocation && rightLocation.unlocked) {
+                        moveRightBtn.disabled = false;
+                        moveRightBtn.innerHTML = `<i class="fas fa-arrow-right"></i> Перейти в ${rightLocation.name}`;
+                    } else {
+                        moveRightBtn.disabled = true;
+                        moveRightBtn.innerHTML = `<i class="fas fa-arrow-right"></i> Идти направо`;
+                    }
+                } else {
+                    moveRightBtn.disabled = true;
+                    moveRightBtn.innerHTML = `<i class="fas fa-arrow-right"></i> Идти направо`;
+                }
+                
+                currentLocationNumber.textContent = currentLocationId;
+            }
+            
+            // Функция обновления позиции персонажа
+            function updatePlayerPosition() {
+                const currentLocation = locations.find(loc => loc.id === currentLocationId);
+                if (currentLocation) {
+                    playerCharacter.style.left = currentLocation.playerPosition;
+                    playerPosition.textContent = currentLocation.name;
+                }
+            }
+            
+            // Функция смены локации с анимацией
+            function moveToLocation(newLocationId) {
+                if (playerMoving) return;
+                
+                const newLocation = locations.find(loc => loc.id === newLocationId);
+                if (!newLocation) return;
+                
+                if (!newLocation.unlocked && !newLocation.visited) {
+                    alert(`Локация "${newLocation.name}" заблокирована!\nВыполните все обязательные задания в предыдущей локации.`);
+                    return;
+                }
+                
+                playerMoving = true;
+                playerImage.src = 'beg.png';
+                
+                const currentLocation = locations.find(loc => loc.id === currentLocationId);
+                const startPos = parseFloat(currentLocation.playerPosition);
+                const endPos = parseFloat(newLocation.playerPosition);
+                
+                const startTime = Date.now();
+                const duration = 1000;
+                
+                function animateMove() {
+                    const elapsed = Date.now() - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    const easeProgress = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+                    const currentPercent = startPos + (endPos - startPos) * easeProgress;
+                    
+                    playerCharacter.style.left = `${currentPercent}%`;
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(animateMove);
+                    } else {
+                        finishMove(newLocationId, newLocation);
+                    }
+                }
+                
+                animateMove();
+            }
+            
+            // Функция завершения движения
+            function finishMove(newLocationId, newLocation) {
+                currentLocationId = newLocationId;
+                
+                // Обновляем фон локации
+                locationScene.style.backgroundImage = `url('${newLocation.backgroundImage}')`;
+                currentLocationImage.src = newLocation.image;
+                currentLocationName.textContent = newLocation.name;
+                currentTemperature.textContent = `${newLocation.temperature}°C`;
+                
+                if (!newLocation.visited) {
+                    newLocation.visited = true;
+                    newLocation.visits = 1;
+                    visitedLocations++;
+                    addPoints(50);
+                } else {
+                    newLocation.visits++;
+                }
+                
+                playerImage.src = 'stoit.png';
+                
+                updateLocationMarkers();
+                updateLocationTasks();
+                updateNavigationButtons();
+                updatePlayerPosition();
+                updateLocationNavigation();
+                updateStats();
+                updateAnimalsOnLocation();
+                
+                playerMoving = false;
+                
+                if (newLocation.visits === 1) {
+                    alert(`Вы прибыли в новую локацию: ${newLocation.name}\n${newLocation.description}`);
+                }
+            }
+            
+            // Функция обновления отображения инвентаря
+            function updateInventoryDisplay() {
+                inventoryResources.innerHTML = '';
+                
+                for (const [key, resource] of Object.entries(playerInventory.resources)) {
+                    const resourceElement = document.createElement('div');
+                    resourceElement.className = 'inventory-item';
+                    resourceElement.innerHTML = `
+                        <div class="inventory-icon">
+                            <img src="${key === 'ice' ? 'https://images.unsplash.com/photo-1574169208507-84376144848b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80' : 
+                                      key === 'tools' ? 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80' : 
+                                      key === 'food' ? 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80' : 
+                                      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80'}" 
+                                 alt="${resource.name}">
+                        </div>
+                        <div class="inventory-details">
+                            <div class="inventory-name">${resource.name}</div>
+                            <div class="inventory-count">Количество: ${resource.count}</div>
+                            <div class="inventory-description">${resource.description}</div>
+                        </div>
+                    `;
+                    inventoryResources.appendChild(resourceElement);
+                }
+                
+                animalsGallery.innerHTML = '';
+                
+                const sortedAnimals = [...arcticAnimals].sort((a, b) => {
+                    if (a.found && !b.found) return -1;
+                    if (!a.found && b.found) return 1;
+                    return a.id - b.id;
+                });
+                
+                sortedAnimals.forEach(animal => {
+                    const animalCard = document.createElement('div');
+                    animalCard.className = 'animal-card';
+                    animalCard.style.opacity = animal.found ? '1' : '0.6';
+                    
+                    animalCard.innerHTML = `
+                        <img src="${animal.image}" alt="${animal.name}" 
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200/1a3a5f/ffffff?text=${encodeURIComponent(animal.name)}'">
+                        <div class="animal-name">${animal.name}</div>
+                        <div class="animal-stats">
+                            <span>${animal.found ? '✓ Найдено' : 'Не найдено'}</span>
+                            <span>${animal.rarity}</span>
+                        </div>
+                    `;
+                    
+                    animalCard.addEventListener('click', function() {
+                        showAnimalInfo(animal);
+                    });
+                    
+                    animalsGallery.appendChild(animalCard);
+                });
+            }
+            
+            // Функция показа информации о животном
+            function showAnimalInfo(animal) {
+                const infoModal = document.createElement('div');
+                infoModal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.9);
+                    z-index: 2000;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                `;
+                
+                infoModal.innerHTML = `
+                    <div style="background: #0d213e; border-radius: 20px; padding: 30px; max-width: 600px; width: 90%; border: 3px solid #2a9df4; box-shadow: 0 0 50px rgba(42, 157, 244, 0.5);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h2 style="font-size: 2rem; color: #4db8ff;">${animal.name}</h2>
+                            <button id="closeAnimalInfo" style="background: #e74c3c; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer;">✕</button>
+                        </div>
+                        
+                        <div style="display: flex; margin-bottom: 25px; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 250px; margin-right: 20px; margin-bottom: 20px;">
+                                <img src="${animal.image}" alt="${animal.name}" 
+                                     style="width: 100%; border-radius: 10px; border: 3px solid #2a9df4;"
+                                     onerror="this.onerror=null; this.src='https://via.placeholder.com/400x300/1a3a5f/ffffff?text=${encodeURIComponent(animal.name)}'">
+                            </div>
+                            <div style="flex: 1; min-width: 250px;">
+                                <div style="margin-bottom: 15px;">
+                                    <h3 style="color: #7bd0ff; margin-bottom: 10px;">Описание</h3>
+                                    <p style="color: #b3e0ff;">${animal.description}</p>
+                                </div>
+                                
+                                <div style="margin-bottom: 15px;">
+                                    <h3 style="color: #7bd0ff; margin-bottom: 10px;">Информация</h3>
+                                    <p style="color: #b3e0ff;">Локация: ${animal.location}</p>
+                                    <p style="color: #b3e0ff;">Редкость: <span style="color: #ff9900;">${animal.rarity}</span></p>
+                                    <p style="color: #b3e0ff;">Очки за находку: <span style="color: #2ecc71;">${animal.points}</span></p>
+                                    <p style="color: #b3e0ff;">Статус: <span style="color: ${animal.found ? '#2ecc71' : '#e74c3c'}">${animal.found ? 'Найдено' : 'Не найдено'}</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <button id="closeAnimalInfoBtn" style="background: #2a9df4; color: white; border: none; border-radius: 8px; padding: 12px 30px; font-size: 1.2rem; cursor: pointer;">Закрыть</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(infoModal);
+                
+                document.getElementById('closeAnimalInfo').addEventListener('click', function() {
+                    document.body.removeChild(infoModal);
+                });
+                
+                document.getElementById('closeAnimalInfoBtn').addEventListener('click', function() {
+                    document.body.removeChild(infoModal);
+                });
+                
+                infoModal.addEventListener('click', function(e) {
+                    if (e.target === infoModal) {
+                        document.body.removeChild(infoModal);
+                    }
+                });
+            }
+            
+            // Обработчики кнопок навигации
+            moveLeftBtn.addEventListener('click', function() {
+                if (currentLocationId > 1) {
+                    moveToLocation(currentLocationId - 1);
+                }
+            });
+            
+            moveRightBtn.addEventListener('click', function() {
+                if (currentLocationId < locations.length) {
+                    moveToLocation(currentLocationId + 1);
+                }
+            });
+            
+            // Обработчики кликов по маркерам локаций
+            document.querySelectorAll('.location-marker').forEach(marker => {
+                marker.addEventListener('click', function() {
+                    if (this.classList.contains('locked')) return;
+                    
+                    const locationId = parseInt(this.getAttribute('data-location'));
+                    if (locationId !== currentLocationId) {
+                        moveToLocation(locationId);
+                    }
+                });
+            });
+            
+            // Обработчики кликов по навигации локаций
+            document.querySelectorAll('.location-nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    if (this.classList.contains('disabled')) return;
+                    
+                    const locationId = parseInt(this.getAttribute('data-location'));
+                    if (locationId !== currentLocationId) {
+                        moveToLocation(locationId);
+                    }
+                });
+            });
+            
+            // Обработчики кнопок действий
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                    
+                    const currentLocation = locations.find(loc => loc.id === currentLocationId);
+                    
+                    if (this.id === 'exploreBtn') {
+                        // При исследовании есть шанс найти животное
+                        const locationAnimals = currentLocation.animals || [];
+                        if (locationAnimals.length > 0 && Math.random() > 0.6) {
+                            const availableAnimals = locationAnimals.filter(animalId => 
+                                !playerInventory.foundAnimals.includes(animalId)
+                            );
+                            
+                            if (availableAnimals.length > 0) {
+                                const randomAnimalId = availableAnimals[Math.floor(Math.random() * availableAnimals.length)];
+                                addAnimalToInventory(randomAnimalId);
+                                alert(`Вы исследовали локацию "${currentLocation.name}" и нашли животное!\n+50 очков за исследование`);
+                                addPoints(50);
+                            } else {
+                                alert(`Вы исследовали локацию "${currentLocation.name}"...\n+30 очков`);
+                                addPoints(30);
+                            }
+                        } else {
+                            alert(`Вы исследовали локацию "${currentLocation.name}"...\n+30 очков`);
+                            addPoints(30);
+                        }
+                        
+                        playerInventory.resources.photos.count++;
+                        updateInventoryDisplay();
+                        
+                    } else if (this.id === 'collectBtn') {
+                        alert(`Вы собираете ресурсы в локации "${currentLocation.name}"...\n+20 очков`);
+                        addPoints(20);
+                        
+                        playerInventory.resources.ice.count += 2;
+                        playerInventory.resources.food.count += 1;
+                        updateInventoryDisplay();
+                        
+                    } else if (this.id === 'inventoryBtn') {
+                        inventoryModal.style.display = 'flex';
+                        updateInventoryDisplay();
+                        
+                    } else if (this.id === 'restBtn') {
+                        alert('Вы устраиваете привал и отдыхаете.\nВосстановлено 100% энергии.');
+                        addPoints(10);
+                        
+                        if (playerInventory.resources.food.count > 0) {
+                            playerInventory.resources.food.count--;
+                            updateInventoryDisplay();
+                        }
+                    }
+                });
+            });
+            
+            // Обработчик закрытия инвентаря
+            closeInventoryBtn.addEventListener('click', function() {
+                inventoryModal.style.display = 'none';
+            });
+            
+            inventoryModal.addEventListener('click', function(e) {
+                if (e.target === inventoryModal) {
+                    inventoryModal.style.display = 'none';
+                }
+            });
+            
+            // Таймер игры
+            let gameSeconds = 923;
+            const gameTimeElement = document.getElementById('gameTime');
+            
+            function updateGameTime() {
+                const hours = Math.floor(gameSeconds / 3600);
+                const minutes = Math.floor((gameSeconds % 3600) / 60);
+                const seconds = gameSeconds % 60;
+                
+                gameTimeElement.textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                gameSeconds++;
+            }
+            
+            // Обновление температуры
+            let temperature = -15;
+            
+            function updateTemperature() {
+                const change = Math.floor(Math.random() * 3) - 1;
+                temperature += change;
+                
+                if (temperature < -30) temperature = -30;
+                if (temperature > -5) temperature = -5;
+                
+                currentTemperature.textContent = `${temperature}°C`;
+                
+                const weatherIcon = document.querySelector('.weather-info i');
+                if (temperature < -20) {
+                    weatherIcon.className = 'fas fa-icicles';
+                } else if (temperature < -10) {
+                    weatherIcon.className = 'fas fa-snowflake';
+                } else {
+                    weatherIcon.className = 'fas fa-wind';
+                }
+            }
+            
+            // Инициализация игры
+            initGame();
+            
+            // Запускаем таймеры
+            updateGameTime();
+            setInterval(updateGameTime, 1000);
+            setInterval(updateTemperature, 10000);
+            
+            console.log("Игра успешно инициализирована!");
+        });
+    </script>
+</body>
+</html>

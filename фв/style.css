@@ -1,0 +1,616 @@
+/* Основные стили */
+:root {
+    --primary-blue: #1E3A8A;
+    --dark-blue: #0F172A;
+    --light-blue: #3B82F6;
+    --ice-blue: #BFDBFE;
+    --white: #FFFFFF;
+    --gray: #94A3B8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--dark-blue);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Заголовок */
+.header {
+    background: var(--primary-blue);
+    padding: 20px 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 2px solid var(--light-blue);
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--white);
+    text-align: center;
+}
+
+.game-subtitle {
+    text-align: center;
+    color: var(--ice-blue);
+    font-size: 1.1rem;
+}
+
+/* Статус игрока */
+.player-status {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    min-width: 180px;
+}
+
+.status-item i {
+    font-size: 1.5rem;
+}
+
+.health i { color: #EF4444; }
+.energy i { color: #F59E0B; }
+.warmth i { color: #3B82F6; }
+
+.status-bar {
+    flex: 1;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.status-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.health .status-fill { background: #EF4444; }
+.energy .status-fill { background: #F59E0B; }
+.warmth .status-fill { background: #3B82F6; }
+
+.status-value {
+    font-weight: bold;
+    font-size: 1.1rem;
+    min-width: 45px;
+}
+
+/* Основной контент */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Игровая секция */
+.game-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.section-header h2 {
+    font-size: 1.6rem;
+    color: var(--light-blue);
+}
+
+.game-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 140px;
+}
+
+.stat-card i {
+    font-size: 1.8rem;
+    color: var(--light-blue);
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--gray);
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* Игровое поле */
+.game-container {
+    background: var(--primary-blue);
+    border: 2px solid var(--light-blue);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.location-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.location-info h3 {
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 5px;
+}
+
+.location-weather {
+    color: var(--ice-blue);
+    font-size: 0.95rem;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 180px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #10B981;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-weight: bold;
+    font-size: 1rem;
+    min-width: 45px;
+}
+
+/* Canvas */
+#game-canvas {
+    width: 100%;
+    height: 500px;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto 20px;
+    background: linear-gradient(180deg, #1E3A8A 0%, #3B82F6 100%);
+}
+
+/* Управление */
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 20px;
+}
+
+.control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 110px;
+    color: white;
+}
+
+.control-btn i {
+    font-size: 1.8rem;
+}
+
+.left-btn {
+    background: #3B82F6;
+}
+
+.right-btn {
+    background: #3B82F6;
+}
+
+.action-btn {
+    background: #10B981;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Интерфейс */
+.interface-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: var(--primary-blue);
+    border: 2px solid var(--light-blue);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-header h3 {
+    font-size: 1.3rem;
+    color: var(--light-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    background: var(--light-blue);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Карта локаций */
+.locations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.location-image {
+    width: 100%;
+    height: 280px;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 3px solid rgba(42, 157, 244, 0.5);
+    position: relative;
+}
+
+/* Стили для контейнера животных */
+.animals-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Стили для животных на локации */
+.animal-on-location {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: help;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.animal-on-location:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    z-index: 20;
+}
+
+.animal-on-location.large {
+    font-size: 32px;
+    width: 60px;
+    height: 60px;
+}
+
+.animal-on-location.medium {
+    font-size: 24px;
+    width: 50px;
+    height: 50px;
+}
+
+.animal-on-location.small {
+    font-size: 18px;
+    width: 40px;
+    height: 40px;
+}
+
+.animal-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    border: 3px solid currentColor;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.animal-on-location:hover .animal-icon {
+    background: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.animal-on-location.hidden .animal-icon {
+    filter: grayscale(1);
+    opacity: 0.6;
+    border-style: dashed;
+}
+
+.animal-on-location.hidden:hover .animal-icon {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+.animal-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    color: white;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 2px solid white;
+}
+
+/* Стили для всплывающей информации о животных */
+.animal-tooltip {
+    position: fixed;
+    background: linear-gradient(135deg, #0d3a6a 0%, #0a2549 100%);
+    border: 2px solid #2a9df4;
+    border-radius: 15px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.animal-tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.tooltip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.tooltip-header h4 {
+    color: #7bd0ff;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.animal-status {
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.tooltip-description {
+    color: #b3e0ff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.tooltip-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.fact-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #8cc5ff;
+    text-align: center;
+}
+
+.tooltip-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+}
+
+.discovery-status {
+    color: #f39c12;
+    font-weight: 600;
+}
+
+.population {
+    color: #2ecc71;
+}
+
+/* Анимация плавающих животных */
+@keyframes animalFloat {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-10px); }
+}
+
+.animal-on-location {
+    animation: animalFloat 3s ease-in-out infinite;
+}
+
+.animal-on-location.large { animation-duration: 4s; }
+.animal-on-location.medium { animation-duration: 3.5s; }
+.animal-on-location.small { animation-duration: 3s; }
+
+/* Стили для уведомлений о обнаружении животных */
+.animal-discovery-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #0d3a6a, #0a2549);
+    border: 2px solid #2ecc71;
+    border-radius: 10px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    max-width: 350px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.animal-discovery-notification.show {
+    transform: translateX(0);
+}
+
+.animal-discovery-notification i {
+    font-size: 2rem;
+    color: #2ecc71;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content strong {
+    color: #7bd0ff;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.notification-content p {
+    color: #b3e0ff;
+    margin-bottom: 5px;
+}
+
+.notification-content small {
+    color: #f39c12;
+    font-size: 0.85rem;
+}
+
+/* Адаптивность для животных */
+@media (max-width: 768px) {
+    .animal-tooltip {
+        width: 250px;
+        padding: 15px;
+    }
+    
+    .animal-on-location.large {
+        font-size: 24px;
+        width: 50px;
+        height: 50px;
+    }
+    
+    .animal-on-location.medium {
+        font-size: 20px;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .animal-on-location.small {
+        font-size: 16px;
+        width: 35px;
+        height: 35px;
+    }
+    
+    .tooltip-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .animal-tooltip {
+        width: 200px;
+        padding: 10px;
+    }
+    
+    .tooltip-header h4 {
+        font-size: 1.1rem;
+    }
+}
